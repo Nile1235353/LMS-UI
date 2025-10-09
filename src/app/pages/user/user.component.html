@@ -1,0 +1,658 @@
+
+  <div class="page-content">
+    <!-- Edit Success Box -->
+    <div
+      class="modal fade fade-in"
+      tabindex="-1"
+      [ngClass]="{ 'show d-block': successEditModal }"
+      style="background-color: rgba(0, 0, 0, 0.4);"
+      *ngIf="successEditModal"
+      >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+
+          <!-- Header -->
+          <div class="modal-header bg-light">
+            <h3 class="modal-title d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              Success
+            </h3>
+            <button type="button" class="btn-close" (click)="closeSuccessEditModal()"></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body text-center">
+            <h5 class="mb-0">User Edit Successfully!</h5>
+          </div>
+
+          <!-- Footer -->
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-outline-success px-4" (click)="closeSuccessEditModal()">
+              OK !
+            </button>
+            <!-- <button type="button" class="btn btn-danger px-4" (click)="confirmDeleteCourse()">
+              Delete
+            </button> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Success Box -->
+    <div
+      class="modal fade fade-in"
+      tabindex="-1"
+      [ngClass]="{ 'show d-block': successCreateModal }"
+      style="background-color: rgba(0, 0, 0, 0.4);"
+      *ngIf="successCreateModal"
+      >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+
+          <!-- Header -->
+          <div class="modal-header bg-light">
+            <h3 class="modal-title d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              Success
+            </h3>
+            <button type="button" class="btn-close" (click)="closeSuccessCreateModal()"></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body text-center">
+            <h5 class="mb-0">User Create Successfully!</h5>
+          </div>
+
+          <!-- Footer -->
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-outline-success px-4" (click)="closeSuccessCreateModal()">
+              OK !
+            </button>
+            <!-- <button type="button" class="btn btn-danger px-4" (click)="confirmDeleteCourse()">
+              Delete
+            </button> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Delete Success Box -->
+    <div
+      class="modal fade fade-in"
+      tabindex="-1"
+      [ngClass]="{ 'show d-block': successDeleteModal }"
+      style="background-color: rgba(0, 0, 0, 0.4);"
+      *ngIf="successDeleteModal"
+      >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+
+          <!-- Header -->
+          <div class="modal-header bg-light">
+            <h3 class="modal-title d-flex align-items-center gap-2">
+              <i class="bi bi-check-circle-fill text-primary"></i>
+              Success
+            </h3>
+            <button type="button" class="btn-close" (click)="closeSuccessDeleteModal()"></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body text-center">
+            <h5 class="mb-0">User Edit Successfully!</h5>
+          </div>
+
+          <!-- Footer -->
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-outline-success px-4" (click)="closeSuccessDeleteModal()">
+              OK !
+            </button>
+            <!-- <button type="button" class="btn btn-danger px-4" (click)="confirmDeleteCourse()">
+              Delete
+            </button> -->
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!--Delete Confirm Box -->
+    <div
+      class="modal fade fade-in"
+      tabindex="-1"
+      [ngClass]="{ 'show d-block': showModal }"
+      style="background-color: rgba(0, 0, 0, 0.4);"
+      *ngIf="showModal"
+      >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-3 shadow">
+
+          <!-- Header -->
+          <div class="modal-header bg-light">
+            <h5 class="modal-title d-flex align-items-center gap-2">
+              <i class="bi bi-exclamation-triangle-fill text-warning"></i>
+              Confirm Delete
+            </h5>
+            <button type="button" class="btn-close" (click)="closeModal()"></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body text-center">
+            <p class="mb-0">Are you sure you want to delete this user?</p>
+          </div>
+
+          <!-- Footer -->
+          <div class="modal-footer justify-content-center">
+            <button type="button" class="btn btn-outline-secondary px-4" (click)="closeModal()">
+              Cancel
+            </button>
+            <button type="button" class="btn btn-danger px-4" (click)="confirmDelete()">
+              Delete
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <div aria-label="breadcrumb" class="" style="margin-top: -10px;">
+      <ol class="breadcrumb p-2 rounded mb-0" style="--bs-breadcrumb-divider: '›';">
+        <li class="breadcrumb-item">
+          <a routerLink="/" class="text-decoration-none text-primary fw-semibold">🏠 Home</a>
+        </li>
+        <li class="breadcrumb-item active text-dark fw-bold" aria-current="page">
+          <!-- <a routerLink="/users" class="text-decoration-none text-primary fw-semibold"> Users</a> -->
+           Users
+        </li>
+        <!-- <li class="breadcrumb-item active text-dark fw-bold" aria-current="page">
+          User List
+        </li> -->
+      </ol>
+    </div>
+
+
+    <div class="container-fluid">
+      <!-- Page 1: User List -->
+      <div *ngIf="currentPages === 1">
+        <div  style="margin-top: -7px;">
+          <h4>User List</h4>
+        </div>
+
+        <!-- your-component.component.html -->
+        <!-- <button class="btn btn-danger" (click)="openModal()">Delete</button> -->
+
+
+        <!-- Button Group -->
+        <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 mb-3 p-3 scroll-x">
+        
+          <div>
+            <button class="btn btn-outline-dark me-2" (click)="setPage(2)">
+              <i class="bi bi-plus"></i>&nbsp;&nbsp;New
+            </button>
+
+            <!-- <button class="btn btn-outline-dark me-2" (click)="ViewCourse()">
+              <i class="bi bi-eye"></i>&nbsp;&nbsp;View
+            </button> -->
+
+            <button class="btn btn-outline-dark me-2" (click)="setPage(3)" [disabled]="!selectedUser">
+              <i class="bi bi-pencil"></i> Edit
+            </button>
+
+            <button class="btn btn-outline-danger me-2" (click)="openModal(selectedUser?.UserId)"  [disabled]="!selectedUser">
+              <i class="bi bi-trash"></i> Delete
+            </button>
+
+            <button class="btn btn-outline-success me-2" (click)="exportToExcel()">
+              <i class="bi bi-file-earmark-excel"></i>&nbsp;Excel Export
+            </button>
+          </div>
+
+          <div class="input-group" style="min-width: 200px; max-width: 400px;">
+            <input 
+              type="text" 
+              class="form-control" 
+              placeholder="Search courses..." 
+              aria-label="Search" 
+              aria-describedby="basic-addon1"
+              [(ngModel)]="searchTerm"
+            >
+            <span class="input-group-text" id="basic-addon1"><i class="bi bi-search"></i></span>
+          </div>
+        </div>
+
+        <!-- [(ngModel)]="searchTerm" -->
+
+        <!-- Table -->
+        <div class="table-responsive">
+          <div class="responsive-table-wrapper">
+            <table #table class="table table-bordered table-hover table-sm custom-scroll-table">
+              <thead style="min-width: auto;">
+                <tr>
+                  <!-- Checkbox for Select All -->
+                  <th>
+                    <input type="checkbox"
+                    (change)="allSelected('selectAll')"
+                    />
+                  </th>
+
+                  <!-- <th>SrNo</th> -->
+                  <!-- <th (dblclick)="onHeaderDoubleClick('SrNo')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      SrNo
+                      <span *ngIf="sortedColumn === 'SrNo'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th> -->
+
+                  <!-- <th> User ID </th> -->
+                  <th (dblclick)="onHeaderDoubleClick('UserId')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      User ID
+                      <span *ngIf="sortedColumn === 'UserId'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Full Name -->
+                  <th (dblclick)="onHeaderDoubleClick('FullName')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Full Name
+                      <span *ngIf="sortedColumn === 'FullName'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Email -->
+                  <th (dblclick)="onHeaderDoubleClick('Email')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Email
+                      <span *ngIf="sortedColumn === 'Email'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Password -->
+                  <th (dblclick)="onHeaderDoubleClick('PasswordHash')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Password
+                      <span *ngIf="sortedColumn === 'PasswordHash'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Role -->
+                  <th (dblclick)="onHeaderDoubleClick('Role')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Role
+                      <span *ngIf="sortedColumn === 'Role'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- NRC -->
+                  <th (dblclick)="onHeaderDoubleClick('NRC')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      NRC
+                      <span *ngIf="sortedColumn === 'NRC'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Phone Number -->
+                  <th (dblclick)="onHeaderDoubleClick('PhoneNumber')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Phone Number
+                      <span *ngIf="sortedColumn === 'PhoneNumber'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Employee Id -->
+                  <th (dblclick)="onHeaderDoubleClick('EmployeeId')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Employee Id
+                      <span *ngIf="sortedColumn === 'EmployeeId'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Department -->
+                  <th (dblclick)="onHeaderDoubleClick('Department')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Department
+                      <span *ngIf="sortedColumn === 'Department'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Position -->
+                  <th (dblclick)="onHeaderDoubleClick('Position')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Position
+                      <span *ngIf="sortedColumn === 'Position'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Remark -->
+                  <th (dblclick)="onHeaderDoubleClick('Remark')">
+                    <div class="resizable d-flex align-items-center justify-content-between">
+                      Remark
+                      <span *ngIf="sortedColumn === 'Remark'">
+                        <i class="bi"
+                          [ngClass]="{
+                            'bi-caret-up-fill': sortState === 'asc',
+                            'bi-caret-down-fill': sortState === 'desc'
+                          }">
+                        </i>
+                      </span>
+                    </div>
+                  </th>
+
+                  <!-- Is Active -->
+                  <th>
+                    <div class="resizable">Is Active</div>
+                  </th>
+
+
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of users; let i = index;let page of paginatedUsers;let video of filteredUsers | slice:(currentPage-1)*usersPerPage : currentPage*usersPerPage"
+                    [class.table-active]="selectedUsers.length === users.length"
+                    (click)="selectUser(user)"
+                    [class.table-active]="selectedUser?.UserId === user.UserId">
+                  <td>
+                    <input type="checkbox" [checked]="selectedUser?.UserId === user.UserId"  [checked]="selectedUsers.length === users.length" >
+                  </td>
+                  <!-- <td>{{ i + 1 }}</td> -->
+                  <!-- <td>{{user.SrNo}}</td> -->
+                  <td>{{ user.UserId }}</td>
+                  <td>{{ user.FullName }}</td>
+                  <td>{{ user.Email }}</td>
+                  <td>{{ user.PasswordHash }}</td>
+                  <td>{{user.Role}}</td>
+                  <td>{{ user.NRC}}</td>
+                  <td>{{ user.PhoneNumber }}</td>
+                  <td>{{ user.EmployeeId }}</td>
+                  <td>{{ user.Department }}</td>
+                  <td>{{ user.Position }}</td>
+                  <td>{{ user.Remark }}</td>
+                  <td>{{ user.IsActive}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center mt-3 gap-2">
+
+          <!-- Pagination Navigation -->
+          <nav *ngIf="totalPages > 1">
+            <ul class="pagination mb-0 justify-content-center justify-content-md-start">
+              <!-- Previous -->
+              <li class="page-item" [class.disabled]="currentPage === 1">
+                <a class="page-link" (click)="changePage(currentPage - 1)">Previous</a>
+              </li>
+
+              <!-- Page Numbers -->
+              <li
+                class="page-item"
+                *ngFor="let page of [].constructor(totalPages); let i = index"
+                [class.active]="currentPage === i + 1"
+              >
+                <a class="page-link" (click)="changePage(i + 1)">{{ i + 1 }}</a>
+              </li>
+
+              <!-- Next -->
+              <li class="page-item" [class.disabled]="currentPage === totalPages">
+                <a class="page-link" (click)="changePage(currentPage + 1)">Next</a>
+              </li>
+            </ul>
+          </nav>
+
+          <!-- Page Info Text -->
+          <div class="text-muted small">
+            Page {{ currentPage }} of {{ totalPages }}
+          </div>
+          <!-- Total Users -->
+          <div class="text-muted small">
+            Total Users: {{ users.length }}
+          </div>
+
+        </div>
+
+
+    </div>
+
+    <!-- Page 2: Add User -->
+    <div *ngIf="currentPages === 2">
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5>Create New User</h5>
+        <button (click)="setPage(1)" class="btn btn-primary mb-3">
+          <i class="bi bi-arrow-left"></i> Back
+        </button>
+      </div>      
+
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <!-- Use the same form controls from your original form -->
+        <div class="row g-3">
+          <!-- Repeat your inputs here -->
+          <!-- <div class="col-md-4">
+            <label for="userId" class="form-label">User Id</label>
+            <input type="text" class="form-control" id="userId" formControlName="userId">
+          </div> -->
+          <div class="col-md-4">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullName" formControlName="fullName">
+          </div>
+          <div class="col-md-4">
+            <label for="email" class="form-label">Email</label>
+            <input type="text" class="form-control" id="email" formControlName="email">
+          </div>
+          <div class="col-md-4">
+            <label for="passwordHash" class="form-label">Password</label>
+            <input type="text" class="form-control" id="passwordHash" formControlName="passwordHash">
+          </div>
+          <!-- <div class="col-md-4">
+            <label for="role" class="form-label">Role</label>
+            <select formControlName="role" class="form-control">
+              <option *ngFor="let role of userRoles" [value]="role.value">{{ role.label }}</option>
+            </select>
+          </div> -->
+          <div class="col-md-4" *ngIf="currentPages === 2">
+            <label for="role" class="form-label">Role</label>
+            <select formControlName="role" class="form-control">
+              <option *ngFor="let role of userRoles" [value]="role.value">{{ role.label }}</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label for="nrc" class="form-label">NRC</label>
+            <input type="text" class="form-control" id="nrc" formControlName="nrc">
+          </div>
+          <div class="col-md-4">
+            <label for="phoneNumber" class="form-label">Phone Number</label>
+            <input type="text" class="form-control" id="phoneNumber" formControlName="phoneNumber">
+          </div>
+          <div class="col-md-4">
+            <label for="employeeId" class="form-label">Employee ID</label>
+            <input type="text" class="form-control" id="employeeId" formControlName="employeeId">
+          </div>
+          <div class="col-md-4">
+            <label for="department" class="form-label">Department</label>
+            <!-- <input type="text" class="form-control" id="department" formControlName="department"> -->
+            <select formControlName="department"  class="form-control form-control-sm">
+              <option *ngFor="let userdep of departmentList" [value]="userdep">{{ userdep }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="position" class="form-label">Position</label>
+            <input type="text" class="form-control" id="position" formControlName="position">
+          </div>
+          <div class="col-md-4">
+            <label for="remark" class="form-label">Remark</label>
+            <input type="text" class="form-control" id="remark" formControlName="remark">
+          </div>
+          <div class="col-md-4 form-check">
+            <input type="checkbox" class="form-check-input" id="isActive" formControlName="isActive">
+            <label class="form-check-label" for="isActive">Is Active</label>
+          </div>
+          <!-- Buttons -->
+          <div class="col-md-12 d-flex align-items-end">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-danger ms-2" (click)="resetForm()">Clear</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Page 3: Edit User -->
+    <div *ngIf="currentPages === 3">
+      <h2>Edit User</h2>
+      <button (click)="setPage(1)" class="btn btn-primary mb-3">
+        <i class="bi bi-arrow-left"></i> Back
+      </button>
+
+      <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+        <!-- Same form controls, but populated with selectedUser data -->
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="fullName" formControlName="fullName">
+          </div>
+
+          <div class="col-md-4">
+            <label for="email" class="form-label">Email</label>
+            <input type="text" class="form-control" id="email" formControlName="email">
+          </div>
+          <div class="col-md-4">
+            <label for="passwordHash" class="form-label">Password</label>
+            <input type="text" class="form-control" id="passwordHash" formControlName="passwordHash">
+          </div>
+
+
+          <!-- <div class="col-md-4">
+            <label for="role" class="form-label">Role</label>
+            <select formControlName="role" class="form-control">
+              <option *ngFor="let role of userRoles" [value]="role.value">{{ role.label }}</option>
+            </select>
+          </div> -->
+
+
+          <div class="col-md-4">
+            <label for="nrc" class="form-label">NRC</label>
+            <input type="text" class="form-control" id="nrc" formControlName="nrc">
+          </div>
+          <div class="col-md-4">
+            <label for="phoneNumber" class="form-label">Phone Number</label>
+            <input type="text" class="form-control" id="phoneNumber" formControlName="phoneNumber">
+          </div>
+          <div class="col-md-4">
+            <label for="employeeId" class="form-label">EmployeeId</label>
+            <input type="text" class="form-control" id="employeeId" formControlName="employeeId">
+          </div>
+          <div class="col-md-4">
+            <label for="department" class="form-label">Department</label>
+            <!-- <input type="text" class="form-control" id="department" formControlName="department"> -->
+            <select formControlName="department" id="department" class="form-control form-control-sm">
+              <option *ngFor="let userdep of departmentList" [value]="userdep">{{ userdep }}</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label for="position" class="form-label">Position</label>
+            <input type="text" class="form-control" id="position" formControlName="position">
+          </div>
+          <div class="col-md-4">
+            <label for="remark" class="form-label">Remark</label>
+            <input type="text" class="form-control" id="remark" formControlName="remark">
+          </div>
+
+          <div class="col-md-4 form-check">
+            <input type="checkbox" class="form-check-input" id="isActive" formControlName="isActive">
+            <label class="form-check-label" for="isActive">Is Active</label>
+          </div>
+
+          <!-- ... -->
+          <div class="col-md-12">
+            <button type="submit" class="btn btn-success">Update</button>
+            <button type="button" class="btn btn-danger ms-2" (click)="resetForm()">Clear</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+
+

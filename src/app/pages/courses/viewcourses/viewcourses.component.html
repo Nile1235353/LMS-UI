@@ -1,0 +1,111 @@
+
+<div
+  class="modal fade fade-in"
+  tabindex="-1"
+  [ngClass]="{ 'show d-block': FinishModal }"
+  style="background-color: rgba(0, 0, 0, 0.4);"
+  *ngIf="FinishModal"
+  >
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-3 shadow">
+
+      <!-- Header -->
+      <div class="modal-header bg-light">
+        <h3 class="modal-title d-flex align-items-center gap-2">
+          <i class="bi bi-pencil-square text-primary"></i>
+          Finished Video
+        </h3>
+        <button type="button" class="btn-close" (click)="closeFinishedModal()"></button>
+      </div>
+
+      <!-- Body -->
+      <form>
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <label class="form-label">User Name</label>
+            <select class="form-control"
+                    [(ngModel)]="selectedUserName"
+                    name="FullName"
+                    (change)="onNameSelect()">
+              <option *ngFor="let user of userList" [value]="user.FullName">
+                {{ user.FullName }}
+              </option>
+            </select>
+          </div>
+
+          <!-- Auto-filled User Info -->
+
+          <div class="mb-3">
+            <label class="form-label">User ID</label>
+            <input type="text" class="form-control" [value]="userData?.UserId || ''" readonly />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" class="form-control" [value]="userData?.Department || ''" readonly />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Employee ID</label>
+            <input type="text" class="form-control" [value]="userData?.EmployeeId || ''" readonly />
+          </div>
+
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer justify-content-between px-3">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeFinishedModal()">Cancel</button>
+          <button type="button" class="btn btn-success" (click)="doneFinishedCourse()">Done</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+    <h1>View Course</h1>
+    <div class="dashboard-form" *ngIf="courses">
+        <div class="video_frame ">
+            <iframe width="100%" height="500px"
+                [src]="safeVideoUrl"
+                title="Course Video"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+    <div class="container">
+        <h2>Course Information</h2>
+        <div class="card" *ngIf="courses">
+            <div class="card-header">
+                {{ courses.title}}
+            </div>
+            <div class="card-body">
+                <p name="description" id="description" class="form-control" style="min-height: auto;">
+                    {{ courses.description}}
+                </p>
+                &nbsp;&nbsp;
+                <button class="btn btn-success" (click)="openFinishedModal()">
+                    <i class="bi bi-check-circle"></i>
+                    Finished
+                </button>
+            </div>
+            <hr>
+            <!-- <div class="card-body">
+                hello
+            </div>
+            <div class="card-footer">
+                Footer
+            </div> -->
+        </div>
+    </div>
+
