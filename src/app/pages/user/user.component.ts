@@ -105,24 +105,24 @@ throw new Error('Method not implemented.');
     if (!this.allUsers) {
       return [];
     }
-  
+
     let items = this.allUsers;
-  
+
     if (this.selectedCategory && this.selectedCategory !== 'All') {
       items = items.filter(course => course.FullName === this.selectedCategory);
     }
-  
+
     console.log("This is Selected All Course ", items)
-  
+
     if (this.searchTerm) {
       items = items.filter(course =>
         course.FullName.toLowerCase().includes(this.searchTerm.toLowerCase())
       );
       this.currentPage = 1;
     }
-  
+
     console.log("This is Search Box Selected Course ",items)
-  
+
     return items;
   }
 
@@ -135,7 +135,7 @@ throw new Error('Method not implemented.');
         this.originalUsers = [...this.users]; // Store original unsorted data
 
         this.allUsers = data;
-        
+
         console.log('Loaded and Processed Courses:', this.allUsers);
       },
       error: err => console.error('Error loading users:', err)
@@ -179,7 +179,8 @@ throw new Error('Method not implemented.');
         userId: this.selectedUser.UserId,
         fullName: this.selectedUser.FullName,
         email: this.selectedUser.Email,
-        passwordHash: this.selectedUser.PasswordHash,
+        //passwordHash: this.selectedUser.PasswordHash,
+        passwordHash: '',
         role: this.selectedUser.Role,
         nrc: this.selectedUser.NRC,
         phoneNumber: this.selectedUser.PhoneNumber,

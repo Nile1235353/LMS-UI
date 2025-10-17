@@ -9,31 +9,31 @@ import { ViewcoursedetailsComponent } from "./courses/viewcoursedetails/viewcour
 import { QuestionComponent } from "./assignment/question/question.component";
 import { AnswerComponent } from "./assignment/answer/answer.component";
 import { ExamComponent } from "./assignment/exam/exam.component";
+import { AuthGuard } from "../guards/auth.guard";
 
 const routes: Routes = [
-  { path: '', component: HomeComponent, data: { breadcrumb: 'Home' }  },
-  { path: 'home', component: HomeComponent, data: { breadcrumb: 'Home' } },
-
+  { path: '', component: HomeComponent,canActivate: [AuthGuard], data: { breadcrumb: 'Home' }  },
+  { path: 'home', component: HomeComponent,canActivate: [AuthGuard], data: { breadcrumb: 'Home' } },
 
   // User
-  { path: 'user', component: UserComponent},
+  { path: 'user', component: UserComponent,canActivate: [AuthGuard]},
 
    // Course
    //{ path: 'courses', component: CourseComponent},
 
    //Courses
-   {path:'addcourses', component:AddcoursesComponent},
-   {path:'viewcourses/:id', component:ViewcoursesComponent},
+   {path:'addcourses', component:AddcoursesComponent,canActivate: [AuthGuard]},
+   {path:'viewcourses/:id', component:ViewcoursesComponent,canActivate: [AuthGuard]},
 
    //Profile
-   {path:'profile', component:ProfileComponent},
-   {path:'viewcoursedetail',component:ViewcoursedetailsComponent},
+   {path:'profile', component:ProfileComponent,canActivate: [AuthGuard]},
+   {path:'viewcoursedetail',component:ViewcoursedetailsComponent,canActivate: [AuthGuard]},
 
    //Assignment
-   {path:'question',component:QuestionComponent},
-   {path:'answer',component:AnswerComponent},
-   {path:'exam',component:ExamComponent}
-   
+   {path:'question',component:QuestionComponent,canActivate: [AuthGuard]},
+   {path:'answer',component:AnswerComponent,canActivate: [AuthGuard]},
+   {path:'exam',component:ExamComponent,canActivate: [AuthGuard]}
+
  ];
 
 @NgModule({

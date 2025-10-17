@@ -186,7 +186,7 @@
 
         <!-- Button Group -->
         <div class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 mb-3 p-3 scroll-x">
-        
+
           <div>
             <button class="btn btn-outline-dark me-2" (click)="setPage(2)">
               <i class="bi bi-plus"></i>&nbsp;&nbsp;New
@@ -210,11 +210,11 @@
           </div>
 
           <div class="input-group" style="min-width: 200px; max-width: 400px;">
-            <input 
-              type="text" 
-              class="form-control" 
-              placeholder="Search courses..." 
-              aria-label="Search" 
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Search courses..."
+              aria-label="Search"
               aria-describedby="basic-addon1"
               [(ngModel)]="searchTerm"
             >
@@ -298,7 +298,7 @@
                   </th>
 
                   <!-- Password -->
-                  <th (dblclick)="onHeaderDoubleClick('PasswordHash')">
+                  <!-- <th (dblclick)="onHeaderDoubleClick('PasswordHash')">
                     <div class="resizable d-flex align-items-center justify-content-between">
                       Password
                       <span *ngIf="sortedColumn === 'PasswordHash'">
@@ -310,7 +310,7 @@
                         </i>
                       </span>
                     </div>
-                  </th>
+                  </th> -->
 
                   <!-- Role -->
                   <th (dblclick)="onHeaderDoubleClick('Role')">
@@ -438,7 +438,7 @@
                   <td>{{ user.UserId }}</td>
                   <td>{{ user.FullName }}</td>
                   <td>{{ user.Email }}</td>
-                  <td>{{ user.PasswordHash }}</td>
+                  <!-- <td>{{ user.PasswordHash }}</td> -->
                   <td>{{user.Role}}</td>
                   <td>{{ user.NRC}}</td>
                   <td>{{ user.PhoneNumber }}</td>
@@ -502,7 +502,7 @@
         <button (click)="setPage(1)" class="btn btn-primary mb-3">
           <i class="bi bi-arrow-left"></i> Back
         </button>
-      </div>      
+      </div>
 
       <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
         <!-- Use the same form controls from your original form -->
@@ -522,7 +522,7 @@
           </div>
           <div class="col-md-4">
             <label for="passwordHash" class="form-label">Password</label>
-            <input type="text" class="form-control" id="passwordHash" formControlName="passwordHash">
+            <input type="password" class="form-control" id="passwordHash" formControlName="passwordHash">
           </div>
           <!-- <div class="col-md-4">
             <label for="role" class="form-label">Role</label>

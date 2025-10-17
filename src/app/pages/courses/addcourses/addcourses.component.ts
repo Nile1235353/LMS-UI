@@ -396,7 +396,6 @@ checkVideoLink(videoLink: string): Promise<boolean> {
 
 setPage(pageNumber: number): void {
   this.currentPages = pageNumber;
-
   if (pageNumber === 3 && this.selectedCourseId) {
     //this.editCourse(this.selectedCourseId); // Load course for editing
   }
@@ -418,6 +417,7 @@ ViewCourse(): void {
 
   console.log('Selected ID:', this.selectedId);
   console.log('Selected Course ID:', this.selectedCourseId);
+
 
   this.router.navigate(['/viewcourses', this.selectedCourseId]);
 }

@@ -1,7 +1,8 @@
 import { Component, HostListener, OnInit, Renderer2 } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { SidebarComponent } from './sidebar/sidebar.component';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-layout',
@@ -20,7 +21,8 @@ export class LayoutComponent implements OnInit {
   public isCollapsed: boolean = false;
   public currentTheme: 'light' | 'dark' = 'light';
 
-  constructor(private renderer: Renderer2) {}
+  constructor(private renderer: Renderer2, private authService: AuthService,
+    private router: Router) {}
 
   ngOnInit() {
     if (typeof window !== 'undefined') {
@@ -77,10 +79,16 @@ export class LayoutComponent implements OnInit {
     this.dropdownOpen = false;
   }
 
+  // logout() {
+  //   console.log("Logging out...");
+  //   // Redirect to login or clear session
+  // }
+
   logout() {
-    console.log("Logging out...");
-    // Redirect to login or clear session
-  }
+    this.authService.logout();
+    this.router.navigate(['/login']);
+}
+
 }
 
 
